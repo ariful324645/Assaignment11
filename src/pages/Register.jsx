@@ -3,7 +3,7 @@ import { AuthContext } from "../context/AuthContext";
 import { Link } from "react-router";
 
 const Register = () => {
-  const { createUser } = use(AuthContext);
+  const { createUser, google } = use(AuthContext);
   const handleRegister = (e) => {
     e.preventDefault();
     const name = e.target.name.value;
@@ -12,6 +12,15 @@ const Register = () => {
     const photo = e.target.photo.value;
     console.log(name, email, password, photo);
     createUser(email, password)
+      .then((result) => {
+        console.log(result);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
+  const registerLogin = () => {
+    google()
       .then((result) => {
         console.log(result);
       })
@@ -118,7 +127,10 @@ const Register = () => {
             <hr className="w-full dark:text-gray-600" />
           </div>
           <div className="flex items-center justify-center mt-5">
-            <button className="btn w-full bg-[#5EBB2B] text-white border-[#4eaa0c]">
+            <button
+              onClick={registerLogin}
+              className="btn w-full bg-[#5EBB2B] text-white border-[#4eaa0c]"
+            >
               <svg
                 aria-label="Google logo"
                 width="16"

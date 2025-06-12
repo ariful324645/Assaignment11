@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 import { AuthContext } from "./AuthContext";
-import { createUserWithEmailAndPassword, signInWithPopup } from "firebase/auth";
+import { createUserWithEmailAndPassword, GoogleAuthProvider, signInWithEmailAndPassword, signInWithPopup,  } from "firebase/auth";
 import { auth } from "../firebase/firebase.init";
+const provider=new GoogleAuthProvider()
 
 const AuthProvider = ({ children }) => {
                 const [loading, setLoading] = useState(true);
@@ -12,14 +13,19 @@ const AuthProvider = ({ children }) => {
   };
   const login=(email,password)=>{
                 setLoading(true)
-                return signInWithPopup(auth,email,password)
+                return signInWithEmailAndPassword(auth,email,password)
+  }
+  const google=()=>{
+                setLoading(true)
+                return signInWithPopup(auth, provider);
   }
 
   const authInfo = {
     loading,
     setLoading,
     createUser,
-    login
+    login,
+    google
   };
   return <AuthContext value={authInfo}>{children}</AuthContext>;
 };
