@@ -1,7 +1,18 @@
-import React from "react";
+import React, { use } from "react";
 import { Link, NavLink } from "react-router";
+import { AuthContext } from "../context/AuthContext";
 
 const Navbar = () => {
+  const { user, SignOut } = use(AuthContext);
+  const handleBtnLogOut = () => {
+    SignOut()
+      .then((result) => {
+        console.log(result);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
   return (
     <div className="bg-[#F1F8E9] ">
       <div className="navbar w-11/12 mx-auto  ">
@@ -36,16 +47,22 @@ const Navbar = () => {
           </ul>
         </div>
         <div className="navbar-end">
-          <div className="flex gap-2 mr-5">
-            <Link to="/login">
-              {" "}
-              <button className="btn btn-success">Login</button>
-            </Link>
-            <Link to='/register'>
-              {" "}
-              <button className="btn btn-info">Register</button>
-            </Link>
-          </div>
+          {user ? (
+            <button onClick={handleBtnLogOut} className="btn btn-warning">
+              LogOut
+            </button>
+          ) : (
+            <div className="flex gap-2 mr-5">
+              <Link to="/login">
+                {" "}
+                <button className="btn btn-success">Login</button>
+              </Link>
+              <Link to="/register">
+                {" "}
+                <button className="btn btn-info">Register</button>
+              </Link>
+            </div>
+          )}
         </div>
       </div>
     </div>

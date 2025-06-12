@@ -1,10 +1,12 @@
 import React, { use } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { AuthContext } from "../context/AuthContext";
-import { auth } from "../firebase/firebase.init";
+
+import Swal from "sweetalert2";
 
 const Login = () => {
   const { login, google } = use(AuthContext);
+  const navigate = useNavigate();
   const handleLogin = (e) => {
     e.preventDefault();
     const email = e.target.email.value;
@@ -13,22 +15,43 @@ const Login = () => {
     login(email, password)
       .then((result) => {
         console.log(result);
+        Swal.fire({
+          position: "center",
+          icon: "success",
+          title: " Login successfully",
+          showConfirmButton: false,
+          timer: 1500,
+        });
+        navigate("/");
+      })
+      .catch((error) => {
+        console.log(error);
+        Swal.fire({
+          icon: "error",
+          title: "Oops...",
+          text: "Something went wrong!",
+          footer: '<a href="#">Why do I have this issue?</a>',
+        });
+      });
+  };
+
+  const googleLogin = () => {
+    google()
+      .then((result) => {
+        console.log(result);
+        Swal.fire({
+          position: "center",
+          icon: "success",
+          title: "Login successfully",
+          showConfirmButton: false,
+          timer: 1500,
+        });
+        navigate("/");
       })
       .catch((error) => {
         console.log(error);
       });
   };
-
-  const googleLogin=()=>{
-                google()
-                .then((result)=>{
-                                console.log(result)
-                })
-                .catch((error)=>{
-                                console.log(error)
-                })
-
-  }
   return (
     <div>
       <div className="flex items-center mt-4 justify-center">
@@ -98,7 +121,10 @@ const Login = () => {
               <hr className="w-full dark:text-gray-600" />
             </div>
             <div className="flex items-center justify-center mt-5">
-              <button onClick={googleLogin} className="btn w-full bg-[#5EBB2B] text-white border-[#4eaa0c]">
+              <button
+                onClick={googleLogin}
+                className="btn w-full bg-[#5EBB2B] text-white border-[#4eaa0c]"
+              >
                 <svg
                   aria-label="Google logo"
                   width="16"
