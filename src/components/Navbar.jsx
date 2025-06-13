@@ -40,7 +40,7 @@ const Navbar = () => {
               <details>
                 <summary>My Profile</summary>
                 <ul className="px-3">
-                  <NavLink>
+                  <NavLink to="/addVolunteer">
                     <li>Add Volunteer need Post</li>
                   </NavLink>
                   <NavLink>

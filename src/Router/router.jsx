@@ -3,6 +3,7 @@ import RootLayout from "../LayOut/RootLayout";
 import Home from "../pages/Home";
 import Login from "../pages/Login";
 import Register from "../pages/Register";
+import AddVolunteerNewPost from "../pages/AddVolunteerNewPost";
 export const router = createBrowserRouter([
   {
     path: "/",
@@ -14,13 +15,17 @@ export const router = createBrowserRouter([
         Component: Home,
       },
       {
-        path:"/login",
-        Component:Login
+        path: "/login",
+        Component: Login,
       },
       {
-        path:"/register",
-        Component:Register
-      }
+        path: "/register",
+        Component: Register,
+      },
+      {
+        path: "/addVolunteer",
+        element: <AddVolunteerNewPost></AddVolunteerNewPost>,
+      },
     ],
   },
 ]);
