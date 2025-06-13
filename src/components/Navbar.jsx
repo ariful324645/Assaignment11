@@ -1,6 +1,7 @@
 import React, { use } from "react";
 import { Link, NavLink } from "react-router";
 import { AuthContext } from "../context/AuthContext";
+import Swal from "sweetalert2";
 
 const Navbar = () => {
   const { user, SignOut } = use(AuthContext);
@@ -8,13 +9,20 @@ const Navbar = () => {
     SignOut()
       .then((result) => {
         console.log(result);
+        Swal.fire({
+          position: "center",
+          icon: "success",
+          title: "LogOut successfully",
+          showConfirmButton: false,
+          timer: 1500,
+        });
       })
       .catch((error) => {
         console.log(error);
       });
   };
   return (
-    <div className="bg-[#F1F8E9] ">
+    <div className="bg-[#F1F8E9] mb-4 ">
       <div className="navbar w-11/12 mx-auto  ">
         <div className="navbar-start ">
           <img
@@ -31,7 +39,7 @@ const Navbar = () => {
             <li>
               <details>
                 <summary>My Profile</summary>
-                <ul className="p-8">
+                <ul className="px-3">
                   <NavLink>
                     <li>Add Volunteer need Post</li>
                   </NavLink>
@@ -48,9 +56,24 @@ const Navbar = () => {
         </div>
         <div className="navbar-end">
           {user ? (
-            <button onClick={handleBtnLogOut} className="btn btn-warning">
-              LogOut
-            </button>
+            <div className="flex gap-4 items-center">
+              <div className="relative group inline-block">
+                <img
+                  className="w-[50px] h-[50px] rounded-full object-cover cursor-pointer"
+                  src={user.photoURL}
+                  alt="User"
+                />
+
+                {/* Tooltip like displayName নিচে absolute */}
+                <div className="absolute left-1/2 -translate-x-1/2 top-full mt-1 w-max whitespace-nowrap rounded bg-black bg-opacity-80 px-2 py-1 text-white text-xs opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity duration-300 z-50">
+                  {user.displayName}
+                </div>
+              </div>
+
+              <button onClick={handleBtnLogOut} className="btn btn-warning">
+                LogOut
+              </button>
+            </div>
           ) : (
             <div className="flex gap-2 mr-5">
               <Link to="/login">

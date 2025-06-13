@@ -15,7 +15,17 @@ const Footer = () => {
       <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
         {/* Brand */}
         <div>
-          <h2 className="text-2xl font-bold text-white mb-4">Volunteer Hub</h2>
+          <div className="flex  gap-2">
+            <img
+              className="w-[40px] h-[40px] rounded-full "
+              src="https://i.ibb.co/39n8VpTs/volunteer.webp"
+              alt=""
+            />
+            <h2 className="text-3xl font-bold text-white mb-4">
+              Volunteer Hub
+            </h2>
+          </div>
+
           <p className="text-sm">
             Empowering communities through meaningful volunteer connections.
             Join us and be the change.
@@ -75,15 +85,24 @@ const Footer = () => {
           <h3 className="text-xl font-semibold mb-4">Follow Us</h3>
           <div className="flex gap-4 text-lg">
             <a
-              href="https://web.facebook.com/?_rdc=1&_rdr#" target="blank"
+              href="https://web.facebook.com/?_rdc=1&_rdr#"
+              target="blank"
               className="hover:text-white"
             >
               <FaFacebookF />
             </a>
-            <a href="#" className="hover:text-white">
+            <a
+              href="https://x.com/i/flow/login?lang=en"
+              target="blank"
+              className="hover:text-white"
+            >
               <FaTwitter />
             </a>
-            <a href="#" className="hover:text-white">
+            <a
+              href="https://www.instagram.com/"
+              target="blank"
+              className="hover:text-white"
+            >
               <FaInstagram />
             </a>
           </div>

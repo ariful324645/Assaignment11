@@ -91,7 +91,7 @@ const Register = () => {
                 type="text"
                 name="name"
                 id="name"
-                placeholder="Your Name"
+                placeholder=" Name"
                 className="w-full px-3 py-2 border rounded-md dark:border-gray-300 dark:bg-gray-50 dark:text-gray-800 focus:dark:border-violet-600"
               />
             </div>
@@ -105,7 +105,7 @@ const Register = () => {
                 type="email"
                 name="email"
                 id="email"
-                placeholder="email@example.com"
+                placeholder="email"
                 className="w-full px-3 py-2 border rounded-md dark:border-gray-300 dark:bg-gray-50 dark:text-gray-800 focus:dark:border-violet-600"
               />
             </div>
@@ -119,7 +119,7 @@ const Register = () => {
                 type="url"
                 name="photo"
                 id="photo"
-                placeholder="https://your-photo-url.com"
+                placeholder="Photo-URL"
                 className="w-full px-3 py-2 border rounded-md dark:border-gray-300 dark:bg-gray-50 dark:text-gray-800 focus:dark:border-violet-600"
               />
             </div>

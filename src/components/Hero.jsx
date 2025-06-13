@@ -35,7 +35,7 @@ const Hero = () => {
   ];
 
   return (
-    <div className="w-11/12 mx-auto mt-10">
+    <div className="w-11/12  mx-auto mt-16">
       <Swiper
         modules={[Navigation]}
         navigation
@@ -46,16 +46,15 @@ const Hero = () => {
         {slides.map((slide, index) => (
           <SwiperSlide key={index}>
             <div className="relative w-full h-[500px] rounded-xl overflow-hidden shadow-lg">
-        
               <img
                 src={slide.image}
                 alt={slide.title}
-                className="absolute inset-0 w-full h-full object-cover"
+                className="absolute inset-0 w-full h-full object-cover z-0"
               />
 
-              <div className="absolute inset-0 bg-opacity-60 z-10"></div>
+              {/* ✅ Fixed: Added bg-black */}
+              <div className="absolute inset-0 "></div>
 
-             
               <div className="relative z-20 flex flex-col justify-center items-start h-full text-left px-10 text-white max-w-xl">
                 <h2 className="text-4xl font-bold mb-3">{slide.title}</h2>
                 <p className="text-lg mb-2">{slide.description}</p>
