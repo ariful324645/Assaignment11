@@ -44,7 +44,7 @@ const Navbar = () => {
                     <li>Add Volunteer need Post</li>
                   </NavLink>
                   <NavLink>
-                    <li>Add Volunteer need Post</li>
+                    <li>Manage My Posts </li>
                   </NavLink>
                 </ul>
               </details>

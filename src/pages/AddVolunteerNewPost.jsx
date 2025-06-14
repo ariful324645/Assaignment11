@@ -21,7 +21,7 @@ fetch("http://localhost:3000/volunteers", {
   },
   body: JSON.stringify(NewVolunteer),
 })
-  .then((res) => res.json()) // ✅ এক লাইনে
+  .then((res) => res.json()) 
   .then((data) => {
     console.log("after adding volunteer to db", data);
     if (data.insertedId) {
