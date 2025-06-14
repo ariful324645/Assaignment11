@@ -4,6 +4,7 @@ import Home from "../pages/Home";
 import Login from "../pages/Login";
 import Register from "../pages/Register";
 import AddVolunteerNewPost from "../pages/AddVolunteerNewPost";
+import VolunteerDetails from "../pages/VolunteerDetails";
 
 export const router = createBrowserRouter([
   {
@@ -28,6 +29,11 @@ export const router = createBrowserRouter([
         path: "/addVolunteer",
         element: <AddVolunteerNewPost></AddVolunteerNewPost>,
       },
+      {
+        path:"volunteer/:id",
+        loader:({params})=>fetch(`http://localhost:3000/volunteers/${params.id}`),
+        element:<VolunteerDetails></VolunteerDetails>
+      }
     
     ],
   },
