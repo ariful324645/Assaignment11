@@ -1,5 +1,5 @@
 import React from "react";
-import { useLoaderData } from "react-router";
+import { Link, useLoaderData } from "react-router";
 
 const VolunteerDetails = () => {
   const volunteer = useLoaderData();
@@ -39,7 +39,10 @@ const VolunteerDetails = () => {
             <strong>⏰ Deadline:</strong> {dateline}
           </p>
         </div>
-        <button className="btn btn-primary mt-4">Be a Volunteer</button>
+        <Link to="/beVolunteer">
+          {" "}
+          <button className="btn btn-info">Be a volunteer</button>
+        </Link>
       </div>
     </div>
   );

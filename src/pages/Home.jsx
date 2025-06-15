@@ -21,7 +21,7 @@ const Home = () => {
           ))}
         </div>
         <div className="mt-8 ">
-          <Link to="">
+          <Link to="/allVolunteer">
             <button className="btn text-xl  btn-success">
               See All
               <FaArrowRight />

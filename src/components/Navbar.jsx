@@ -43,15 +43,16 @@ const Navbar = () => {
                   <NavLink to="/addVolunteer">
                     <li>Add Volunteer need Post</li>
                   </NavLink>
-                  <NavLink>
+                  <NavLink to="/manageMyPost">
                     <li>Manage My Posts </li>
                   </NavLink>
                 </ul>
               </details>
             </li>
-            <NavLink>
+            <NavLink to='/allVolunteer'>
               <li>All volunteer Need posts</li>
             </NavLink>
+         
           </ul>
         </div>
         <div className="navbar-end">

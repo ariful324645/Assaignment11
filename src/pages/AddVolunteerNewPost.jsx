@@ -145,7 +145,7 @@ fetch("http://localhost:3000/volunteers", {
           <div className="grid md:grid-cols-2 gap-4">
             <div>
               <label className="block text-gray-700 font-semibold mb-1">
-                Email
+               Organizer Email
               </label>
               <input
                 type="email"
@@ -158,7 +158,7 @@ fetch("http://localhost:3000/volunteers", {
             </div>
             <div>
               <label className="block text-gray-700 font-semibold mb-1">
-                Name
+               Organizer Name
               </label>
               <input
                 type="text"
