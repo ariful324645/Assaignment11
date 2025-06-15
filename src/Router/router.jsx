@@ -8,6 +8,7 @@ import VolunteerDetails from "../pages/VolunteerDetails";
 import AllVolunteer from "../pages/AllVolunteer";
 import BeVolunteers from "../pages/BeVolunteers";
 import ManageMyPost from "../pages/ManageMyPost";
+import UpdateVolunteers from "../pages/UpdateVolunteers";
 
 export const router = createBrowserRouter([
   {
@@ -17,7 +18,7 @@ export const router = createBrowserRouter([
       {
         index: true,
         path: "/",
-        loader:()=>fetch(`http://localhost:3000/volunteers`),
+        loader: () => fetch(`http://localhost:3000/volunteers`),
         Component: Home,
       },
       {
@@ -33,25 +34,31 @@ export const router = createBrowserRouter([
         element: <AddVolunteerNewPost></AddVolunteerNewPost>,
       },
       {
-        path:"volunteer/:id",
-        loader:({params})=>fetch(`http://localhost:3000/volunteers/${params.id}`),
-        element:<VolunteerDetails></VolunteerDetails>
+        path: "volunteer/:id",
+        loader: ({ params }) =>
+          fetch(`http://localhost:3000/volunteers/${params.id}`),
+        element: <VolunteerDetails></VolunteerDetails>,
       },
       {
-        path:"/allVolunteer",
-        loader:()=>fetch("http://localhost:3000/allVolunteers"),
-        Component:AllVolunteer
+        path: "/allVolunteer",
+        loader: () => fetch("http://localhost:3000/allVolunteers"),
+        Component: AllVolunteer,
       },
       {
-        path:"/beVolunteer",
-        Component:BeVolunteers
+        path: "/beVolunteer",
+        Component: BeVolunteers,
       },
       {
-        path:"/manageMyPost",
-        
-        Component:ManageMyPost
-      }
-    
+        path: "/manageMyPost",
+
+        Component: ManageMyPost,
+      },
+      {
+        path: "updateVolunteers/:id",
+        loader: ({ params }) =>
+          fetch(`http://localhost:3000/volunteers/${params.id}`),
+        Component: UpdateVolunteers,
+      },
     ],
   },
 ]);

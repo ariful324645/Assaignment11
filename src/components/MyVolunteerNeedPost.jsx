@@ -1,6 +1,7 @@
 import React, { useContext, useEffect, useState } from "react";
 import { AuthContext } from "../context/AuthContext";
 import Swal from "sweetalert2";
+import { Link } from "react-router";
 
 const MyVolunteerNeedPost = () => {
   const { user } = useContext(AuthContext);
@@ -16,7 +17,6 @@ const MyVolunteerNeedPost = () => {
     }
   }, [user?.email]);
 
- 
   const handleDelete = (id) => {
     Swal.fire({
       title: "Are you sure?",
@@ -36,7 +36,6 @@ const MyVolunteerNeedPost = () => {
             if (data.deletedCount > 0) {
               Swal.fire("Deleted!", "Your post has been deleted.", "success");
 
-           
               const remaining = myPosts.filter((post) => post._id !== id);
               setMyPosts(remaining);
             }
@@ -79,9 +78,12 @@ const MyVolunteerNeedPost = () => {
                   <td className="text-error">{post.dateline}</td>
                   <td>
                     <div className="flex gap-2 justify-center">
-                      <button className="btn btn-xs btn-outline btn-primary">
-                        Update
-                      </button>
+                      <Link to={`/updateVolunteers/${post._id}`}>
+                        <button className="btn btn-xs btn-outline btn-primary">
+                          Update
+                        </button>
+                      </Link>
+
                       <button
                         onClick={() => handleDelete(post._id)}
                         className="btn btn-xs btn-outline btn-error"
