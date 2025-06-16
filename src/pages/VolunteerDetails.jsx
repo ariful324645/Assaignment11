@@ -12,6 +12,7 @@ const VolunteerDetails = () => {
     location,
     no_of_volunteer,
     dateline,
+    _id,
   } = volunteer;
 
   return (
@@ -39,7 +40,7 @@ const VolunteerDetails = () => {
             <strong>⏰ Deadline:</strong> {dateline}
           </p>
         </div>
-        <Link to="/beVolunteer">
+        <Link to={`/beVolunteer/${_id}`}>
           {" "}
           <button className="btn btn-info">Be a volunteer</button>
         </Link>

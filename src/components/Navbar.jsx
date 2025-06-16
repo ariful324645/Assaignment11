@@ -33,26 +33,47 @@ const Navbar = () => {
         </div>
         <div className="navbar-center hidden lg:flex">
           <ul className="menu menu-horizontal flex gap-1 items-center">
-            <NavLink>
+            <NavLink
+              to="/"
+              className={({ isActive }) =>
+                isActive && user ? "text-blue-600 underline" : ""
+              }
+            >
               <li>Home</li>
             </NavLink>
             <li>
               <details>
-                <summary>My Profile</summary>
+                <summary>
+                  <NavLink>My Profile</NavLink>
+                </summary>
                 <ul className="px-3">
-                  <NavLink to="/addVolunteer">
+                  <NavLink
+                    className={({ isActive }) =>
+                      isActive && user ? "text-blue-600 underline" : ""
+                    }
+                    to="/addVolunteer"
+                  >
                     <li>Add Volunteer need Post</li>
                   </NavLink>
-                  <NavLink to="/manageMyPost">
+                  <NavLink
+                    className={({ isActive }) =>
+                      isActive && user ? "text-blue-600 underline" : ""
+                    }
+                    to="/manageMyPost"
+                  >
                     <li>Manage My Posts </li>
                   </NavLink>
                 </ul>
               </details>
             </li>
-            <NavLink to='/allVolunteer'>
+            <NavLink
+              className={({ isActive }) =>
+                isActive && user ? "text-blue-600 underline" : ""
+              }
+              to="/allVolunteer"
+            >
               <li>All volunteer Need posts</li>
             </NavLink>
-         
           </ul>
         </div>
         <div className="navbar-end">
@@ -65,7 +86,6 @@ const Navbar = () => {
                   alt="User"
                 />
 
-                {/* Tooltip like displayName নিচে absolute */}
                 <div className="absolute left-1/2 -translate-x-1/2 top-full mt-1 w-max whitespace-nowrap rounded bg-black bg-opacity-80 px-2 py-1 text-white text-xs opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity duration-300 z-50">
                   {user.displayName}
                 </div>

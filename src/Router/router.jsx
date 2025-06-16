@@ -6,14 +6,18 @@ import Register from "../pages/Register";
 import AddVolunteerNewPost from "../pages/AddVolunteerNewPost";
 import VolunteerDetails from "../pages/VolunteerDetails";
 import AllVolunteer from "../pages/AllVolunteer";
-import BeVolunteers from "../pages/BeVolunteers";
-import ManageMyPost from "../pages/ManageMyPost";
+
 import UpdateVolunteers from "../pages/UpdateVolunteers";
+import ErrorPage from "../pages/ErrorPage";
+import PrivateRoute from "../context/PrivateRoute";
+import ManageMyPost from "../pages/ManageMyPost";
+import BeVolunteers from "../pages/BeVolunteers";
 
 export const router = createBrowserRouter([
   {
     path: "/",
     Component: RootLayout,
+    errorElement: <ErrorPage></ErrorPage>,
     children: [
       {
         index: true,
@@ -31,13 +35,21 @@ export const router = createBrowserRouter([
       },
       {
         path: "/addVolunteer",
-        element: <AddVolunteerNewPost></AddVolunteerNewPost>,
+        element: (
+          <PrivateRoute>
+            <AddVolunteerNewPost></AddVolunteerNewPost>
+          </PrivateRoute>
+        ),
       },
       {
         path: "volunteer/:id",
         loader: ({ params }) =>
           fetch(`http://localhost:3000/volunteers/${params.id}`),
-        element: <VolunteerDetails></VolunteerDetails>,
+        element: (
+          <PrivateRoute>
+            <VolunteerDetails></VolunteerDetails>
+          </PrivateRoute>
+        ),
       },
       {
         path: "/allVolunteer",
@@ -45,13 +57,24 @@ export const router = createBrowserRouter([
         Component: AllVolunteer,
       },
       {
-        path: "/beVolunteer",
-        Component: BeVolunteers,
+        path: "/beVolunteer/:id",
+        loader: ({ params }) =>
+          fetch(`http://localhost:3000/volunteers/${params.id}`),
+        element: (
+          <PrivateRoute>
+            {" "}
+            <BeVolunteers></BeVolunteers>{" "}
+          </PrivateRoute>
+        ),
       },
       {
         path: "/manageMyPost",
 
-        Component: ManageMyPost,
+        element: (
+          <PrivateRoute>
+            <ManageMyPost></ManageMyPost>
+          </PrivateRoute>
+        ),
       },
       {
         path: "updateVolunteers/:id",

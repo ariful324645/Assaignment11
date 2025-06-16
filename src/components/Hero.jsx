@@ -4,6 +4,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
+import { Helmet } from "react-helmet";
 
 const Hero = () => {
   const slides = [
@@ -36,6 +37,11 @@ const Hero = () => {
 
   return (
     <div className="w-11/12  mx-auto mt-16">
+      <Helmet>
+        <meta charSet="utf-8" />
+        <title>Home</title>
+        <link rel="canonical" href="http://mysite.com/example" />
+      </Helmet>
       <Swiper
         modules={[Navigation]}
         navigation

@@ -1,46 +1,50 @@
-import React, {  use, useState } from "react";
+import React, { use, useState } from "react";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import Swal from "sweetalert2";
 import { AuthContext } from "../context/AuthContext";
+import { Helmet } from "react-helmet";
 
 const AddVolunteerNewPost = () => {
+  const { user } = use(AuthContext);
   const [selectedDate, setSelectedDate] = useState(new Date());
-  const{user}=use(AuthContext)
 
-  const handleAddForm=(e)=>{
-e.preventDefault()
-const form=e.target;
-const formData=new FormData(form)
-const NewVolunteer=Object.fromEntries(formData.entries())
-console.log(NewVolunteer);
-fetch("http://localhost:3000/volunteers", {
-  method: "POST",
-  headers: {
-    "content-type": "application/json",
-  },
-  body: JSON.stringify(NewVolunteer),
-})
-  .then((res) => res.json()) 
-  .then((data) => {
-    console.log("after adding volunteer to db", data);
-    if (data.insertedId) {
-      Swal.fire({
-        position: "center",
-        icon: "success",
-        title: "Volunteer post added successfully!",
-        showConfirmButton: false,
-        timer: 1500,
+  const handleAddForm = (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const formData = new FormData(form);
+    const NewVolunteer = Object.fromEntries(formData.entries());
+    console.log(NewVolunteer);
+    fetch("http://localhost:3000/volunteers", {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+      },
+      body: JSON.stringify(NewVolunteer),
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        console.log("after adding volunteer to db", data);
+        if (data.insertedId) {
+          Swal.fire({
+            position: "center",
+            icon: "success",
+            title: "Volunteer post added successfully!",
+            showConfirmButton: false,
+            timer: 1500,
+          });
+        }
       });
-    }
-  })
- 
-
-  }
+  };
 
   return (
     <div className="min-h-screen my-6 mx-auto flex items-center justify-center px-4">
       <div className="w-full max-w-2xl bg-white rounded-2xl shadow-xl overflow-hidden">
+        <Helmet>
+          <meta charSet="utf-8" />
+          <title>My Title</title>
+          <link rel="canonical" href="http://mysite.com/example" />
+        </Helmet>
         <div className="bg-gradient-to-r from-[#00B894] to-[#00CEC9] py-6 px-8">
           <h1 className="text-white text-3xl font-bold text-center">
             Add Volunteer Post
@@ -145,7 +149,7 @@ fetch("http://localhost:3000/volunteers", {
           <div className="grid md:grid-cols-2 gap-4">
             <div>
               <label className="block text-gray-700 font-semibold mb-1">
-               Organizer Email
+                Organizer Email
               </label>
               <input
                 type="email"
@@ -158,7 +162,7 @@ fetch("http://localhost:3000/volunteers", {
             </div>
             <div>
               <label className="block text-gray-700 font-semibold mb-1">
-               Organizer Name
+                Organizer Name
               </label>
               <input
                 type="text"
@@ -176,7 +180,7 @@ fetch("http://localhost:3000/volunteers", {
               type="submit"
               className="btn btn-wide bg-[#00B894] hover:bg-[#00a183] text-white font-semibold"
             >
-              Submit Post
+              Add Post
             </button>
           </div>
         </form>
