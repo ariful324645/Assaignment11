@@ -43,13 +43,13 @@ const BeVolunteers = () => {
 
     try {
       const res = await axios.post(
-        "http://localhost:3000/volunteerRequests",
+        "https://volunteer-management-server-three.vercel.app/volunteerRequests",
         volunteerRequest
       );
 
       if (res.data.insertedId || res.data.acknowledged) {
         const patchRes = await axios.patch(
-          `http://localhost:3000/volunteers/${post._id}/decrease`
+          `https://volunteer-management-server-three.vercel.app/volunteers/${post._id}/decrease`
         );
         Swal.fire({
           icon: "success",

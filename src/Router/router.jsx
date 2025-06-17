@@ -22,7 +22,10 @@ export const router = createBrowserRouter([
       {
         index: true,
         path: "/",
-        loader: () => fetch(`http://localhost:3000/volunteers`),
+        loader: () =>
+          fetch(
+            "https://volunteer-management-server-three.vercel.app/volunteers"
+          ),
         Component: Home,
       },
       {
@@ -44,7 +47,9 @@ export const router = createBrowserRouter([
       {
         path: "volunteer/:id",
         loader: ({ params }) =>
-          fetch(`http://localhost:3000/volunteers/${params.id}`),
+          fetch(
+            `https://volunteer-management-server-three.vercel.app/volunteers/${params.id}`
+          ),
         element: (
           <PrivateRoute>
             <VolunteerDetails></VolunteerDetails>
@@ -53,13 +58,18 @@ export const router = createBrowserRouter([
       },
       {
         path: "/allVolunteer",
-        loader: () => fetch("http://localhost:3000/allVolunteers"),
+        loader: () =>
+          fetch(
+            `https://volunteer-management-server-three.vercel.app/allVolunteers`
+          ),
         Component: AllVolunteer,
       },
       {
         path: "/beVolunteer/:id",
         loader: ({ params }) =>
-          fetch(`http://localhost:3000/volunteers/${params.id}`),
+          fetch(
+            `https://volunteer-management-server-three.vercel.app/volunteers/${params.id}`
+          ),
         element: (
           <PrivateRoute>
             {" "}
@@ -79,7 +89,9 @@ export const router = createBrowserRouter([
       {
         path: "updateVolunteers/:id",
         loader: ({ params }) =>
-          fetch(`http://localhost:3000/volunteers/${params.id}`),
+          fetch(
+            `https://volunteer-management-server-three.vercel.app/volunteers/${params.id}`
+          ),
         Component: UpdateVolunteers,
       },
     ],

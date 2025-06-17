@@ -26,8 +26,8 @@ const UpdateVolunteers = () => {
     const form = e.target;
     const formData = new FormData(form);
     const NewVolunteer = Object.fromEntries(formData.entries());
-    console.log(NewVolunteer);
-    fetch("http://localhost:3000/volunteers", {
+    // console.log(NewVolunteer);
+    fetch("https://volunteer-management-server-three.vercel.app/volunteers", {
       method: "POST",
       headers: {
         "content-type": "application/json",

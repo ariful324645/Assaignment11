@@ -9,7 +9,7 @@ const MyVolunteerNeedPost = () => {
 
   useEffect(() => {
     if (user?.email) {
-      fetch(`http://localhost:3000/volunteers/email/${user.email}`)
+      fetch(`https://volunteer-management-server-three.vercel.app/volunteers/email/${user.email}`)
         .then((res) => res.json())
         .then((data) => {
           setMyPosts(data);
@@ -28,7 +28,7 @@ const MyVolunteerNeedPost = () => {
       confirmButtonText: "Yes, delete it!",
     }).then((result) => {
       if (result.isConfirmed) {
-        fetch(`http://localhost:3000/volunteers/${id}`, {
+        fetch(`https://volunteer-management-server-three.vercel.app/volunteers/${id}`, {
           method: "DELETE",
         })
           .then((res) => res.json())

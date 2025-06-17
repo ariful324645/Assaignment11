@@ -1,10 +1,10 @@
-import React, { use, useEffect, useState } from "react";
+import React, { use, useState } from "react";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import Swal from "sweetalert2";
 import { AuthContext } from "../context/AuthContext";
 import { Helmet } from "react-helmet";
-import axios from "axios";
+
 
 const AddVolunteerNewPost = () => {
   const { user } = use(AuthContext);
@@ -15,8 +15,8 @@ const AddVolunteerNewPost = () => {
     const form = e.target;
     const formData = new FormData(form);
     const NewVolunteer = Object.fromEntries(formData.entries());
-    console.log(NewVolunteer);
-    fetch("http://localhost:3000/volunteers", {
+    // console.log(NewVolunteer);
+    fetch("https://volunteer-management-server-three.vercel.app/volunteers", {
       method: "POST",
       headers: {
         "content-type": "application/json",

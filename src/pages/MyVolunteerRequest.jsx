@@ -9,7 +9,7 @@ const MyVolunteerRequest = () => {
 
   useEffect(() => {
     if (user?.email) {
-      fetch(`http://localhost:3000/allVolunteerRequests/${user.email}`)
+      fetch(`https://volunteer-management-server-three.vercel.app/allVolunteerRequests/${user.email}`)
         .then((res) => res.json())
         .then((data) => {
           setRequests(data);
@@ -28,7 +28,7 @@ const MyVolunteerRequest = () => {
     }).then((result) => {
       if (result.isConfirmed) {
         axios
-          .delete(`http://localhost:3000/allVolunteerRequests/${id}`)
+          .delete(`https://volunteer-management-server-three.vercel.app/allVolunteerRequests/${id}`)
           .then((res) => {
             if (res.data.deletedCount > 0) {
               Swal.fire(

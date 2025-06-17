@@ -8,7 +8,7 @@ import Faq from "../components/Faq";
 
 const Home = () => {
   const Volunteers = useLoaderData();
-  console.log(Volunteers);
+  // console.log(Volunteers);
   return (
     <div>
       <Hero></Hero>
