@@ -1,0 +1,32 @@
+[
+  {
+    "id": "faq1",
+    "question": "How can I become a volunteer for a post?",
+    "answer": "To become a volunteer, log in to your account, go to the 'Volunteer Need Details' page, and click the 'Be a Volunteer' button. Fill out the form and submit your request."
+  },
+  {
+    "id": "faq2",
+    "question": "Why can’t I volunteer for some posts?",
+    "answer": "If the number of volunteers needed is zero, you will not be able to volunteer for that post. The button will be disabled and a message will be shown."
+  },
+  {
+    "id": "faq3",
+    "question": "How do I create a new volunteer need post?",
+    "answer": "Go to 'My Profile' > 'Add Volunteer Need Post'. Fill in the form with all necessary information and click 'Add Post' to create a new post."
+  },
+  {
+    "id": "faq4",
+    "question": "Can I update or delete my volunteer posts?",
+    "answer": "Yes. Go to 'Manage My Posts', find your post under 'My Volunteer Need Posts', and use the Update or Delete buttons."
+  },
+  {
+    "id": "faq5",
+    "question": "How does the authentication system work?",
+    "answer": "Users can register or log in using their email and password. Google login is also available. Private routes are protected and require authentication."
+  },
+  {
+    "id": "faq6",
+    "question": "What technologies are used in this project?",
+    "answer": "This project uses React, React Router, Firebase Authentication, MongoDB, Express.js, Tailwind CSS, and Framer Motion."
+  }
+]

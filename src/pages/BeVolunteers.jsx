@@ -3,6 +3,7 @@ import Swal from "sweetalert2";
 import { AuthContext } from "../context/AuthContext";
 import axios from "axios";
 import { useLoaderData } from "react-router";
+import { Helmet } from "react-helmet";
 
 const BeVolunteers = () => {
   const loadedPost = useLoaderData();
@@ -90,6 +91,11 @@ const BeVolunteers = () => {
 
   return (
     <div className="max-w-3xl mx-auto my-10 bg-white p-6 rounded-xl shadow">
+      <Helmet>
+        <meta charSet="utf-8" />
+        <title>Be a Volunteer</title>
+        <link rel="canonical" href="http://mysite.com/example" />
+      </Helmet>
       <h2 className="text-2xl font-bold mb-4 text-center">Be a Volunteer</h2>
       <form onSubmit={handleSubmit} className="space-y-4">
         {[

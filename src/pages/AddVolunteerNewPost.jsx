@@ -43,7 +43,7 @@ const AddVolunteerNewPost = () => {
       <div className="w-full max-w-2xl bg-white rounded-2xl shadow-xl overflow-hidden">
         <Helmet>
           <meta charSet="utf-8" />
-          <title>My Title</title>
+          <title>Add Volunteer Need Post</title>
           <link rel="canonical" href="http://mysite.com/example" />
         </Helmet>
         <div className="bg-gradient-to-r from-[#00B894] to-[#00CEC9] py-6 px-8">

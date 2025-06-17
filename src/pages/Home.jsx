@@ -3,6 +3,8 @@ import Hero from "../components/Hero";
 import { Link, useLoaderData } from "react-router";
 import VolunteerNeedsNow from "../components/VolunteerNeedsNow";
 import { FaArrowRight } from "react-icons/fa6";
+import ExtraSection1 from "../components/ExtraSection1";
+import Faq from "../components/Faq";
 
 const Home = () => {
   const Volunteers = useLoaderData();
@@ -28,6 +30,12 @@ const Home = () => {
             </button>
           </Link>
         </div>
+      </div>
+      <div>
+        <ExtraSection1></ExtraSection1>
+      </div>
+      <div>
+        <Faq></Faq>
       </div>
     </div>
   );

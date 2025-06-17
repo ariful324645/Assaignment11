@@ -1,4 +1,5 @@
 import React from "react";
+import { Helmet } from "react-helmet";
 import { Link, useLoaderData } from "react-router";
 
 const VolunteerDetails = () => {
@@ -17,6 +18,11 @@ const VolunteerDetails = () => {
 
   return (
     <div className="max-w-2xl mx-auto p-6 bg-white shadow-lg rounded-lg mt-10">
+      <Helmet>
+        <meta charSet="utf-8" />
+        <title>Volunteer Details</title>
+        <link rel="canonical" href="http://mysite.com/example" />
+      </Helmet>
       <img
         className="w-full max-h-max object-cover rounded-md"
         src={thumbnail}
