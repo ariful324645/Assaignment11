@@ -1,10 +1,10 @@
-// Hero.jsx
 import React from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import { Helmet } from "react-helmet";
+import "../index.css"; // Make sure this path is correct
 
 const Hero = () => {
   const slides = [
@@ -18,7 +18,8 @@ const Hero = () => {
       info: "Over 5,000 volunteers active",
     },
     {
-      image: "https://i.ibb.co/ztD7zBD/full-shot-people-collecting-garbage.jpg",
+      image:
+        "https://i.ibb.co/JF8RhMVW/medium-shot-people-working-together.jpg",
       title: "Flexible Volunteering Opportunities",
       description: "Pick the cause, set your schedule, and start helping.",
       location: "Chattogram, Bangladesh",
@@ -26,7 +27,7 @@ const Hero = () => {
     },
     {
       image:
-        "https://i.ibb.co/DDJq9Zn8/2302-q893-006-s-m009-c10-volunteering-flat-infographic.jpg",
+        "https://i.ibb.co/vCfycSg0/volunteering-organization-holding-books-donations.jpg",
       title: "Volunteer to Build Skills",
       description:
         "Gain experience while making a difference—great for students and professionals.",
@@ -36,12 +37,13 @@ const Hero = () => {
   ];
 
   return (
-    <div className="w-11/12  mx-auto mt-16">
+    <div className="w-11/12 mx-auto mt-14">
       <Helmet>
         <meta charSet="utf-8" />
         <title>Home</title>
         <link rel="canonical" href="http://mysite.com/example" />
       </Helmet>
+
       <Swiper
         modules={[Navigation]}
         navigation
@@ -51,17 +53,15 @@ const Hero = () => {
       >
         {slides.map((slide, index) => (
           <SwiperSlide key={index}>
-            <div className="relative w-full h-[500px] rounded-xl overflow-hidden shadow-lg">
-              <img
-                src={slide.image}
-                alt={slide.title}
-                className="absolute inset-0 w-full h-full object-cover z-0"
-              />
+            <div
+              className="relative w-full  h-[600px] rounded-xl overflow-hidden shadow-lg bg-center bg-cover bg-no-repeat"
+              style={{ backgroundImage: `url(${slide.image})` }}
+            >
+              {/* Dark Overlay */}
+              <div className="absolute inset-0 bg-black opacity-60 z-0"></div>
 
-              {/* ✅ Fixed: Added bg-black */}
-              <div className="absolute inset-0 "></div>
-
-              <div className="relative z-20 flex flex-col justify-center items-start h-full text-left px-10 text-white max-w-xl">
+              {/* Text Content */}
+              <div className="absolute inset-0 flex flex-col justify-center items-start px-10 text-white max-w-xl animate-fade-in">
                 <h2 className="text-4xl font-bold mb-3">{slide.title}</h2>
                 <p className="text-lg mb-2">{slide.description}</p>
                 <p className="text-sm text-gray-300 mb-1">
