@@ -37,7 +37,7 @@ const AllVolunteer = () => {
   };
 
   return (
-    <div className="w-11/12 mx-auto mt-14">
+    <div className="w-11/12 mx-auto  min-h-screen mt-14">
       <Helmet>
         <title>All Volunteer Posts</title>
       </Helmet>
